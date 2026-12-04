@@ -1,5 +1,28 @@
 # Joplin LaTeX Bracket Compatibility
 
-Experimental Markdown renderer extension for Joplin. Adds `\(...\)` and `\[...\]` while reusing native KaTeX.
+Render LaTeX delimiters in Joplin without rewriting note Markdown.
 
-See the source and troubleshooting instructions in this repository.
+## v0.2.0 — experimental CodeMirror 6 live preview
+
+- Viewer and rich-text editor: native Joplin KaTeX renderer (enable Markdown math).
+- Markdown source editor: inline \(\) and standalone display \[\] formulas are rendered with bundled KaTeX using Chromium's native MathML. One or two delimiter backslashes are recognized. Cursor/selection inside a formula shows the original source; click the preview to edit.
+- Existing dollar-delimited formulas are untouched by this extension. Disable other overlapping live-preview extensions while testing.
+- Fenced code, indented code and inline code are excluded. Nested display formulas in lists/quotes, mobile, legacy CodeMirror 5 and full client integration are not yet verified.
+
+## Install
+Download the JPL from a successful [Actions build](https://github.com/wx5223/joplin-latex-compat/actions). In Joplin Settings > Plugins, install from file, then fully quit and restart. Requires Joplin 3.1+; target desktop 3.7.24.
+
+## Build and test
+Run npm install --ignore-scripts (esbuild uses its optional platform binary), npm test, npm run build. The JPL is dist/latex-bracket-compatibility.jpl.
+
+## Test note
+
+```markdown
+行内：\(E=mc^2\)
+
+\[
+\sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha
+\]
+```
+
+Move the cursor to an unrelated line to see both previews.
