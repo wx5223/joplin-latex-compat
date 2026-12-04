@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "io.github.latexcompat.brackets",
+  "app_min_version": "2.8",
+  "version": "0.1.1",
+  "name": "LaTeX Bracket Compatibility",
+  "description": "Render LaTeX bracket and parenthesis math delimiters with native KaTeX.",
+  "author": "LaTeX Bracket Compatibility contributors",
+  "keywords": [
+    "latex",
+    "katex",
+    "math"
+  ]
+}
