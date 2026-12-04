@@ -59,3 +59,22 @@ test('two-phase reset unpublishes then republishes all widgets without document 
   const {EditorView}=require('@codemirror/view');
   assert.ok(s.facet(EditorView.decorations).includes(s.field(field).decos));
 });
+
+test('all six delimiter variants generate math decorations and survive a two-phase reset',()=>{
+  const mixed='$x^2$\n\n\\(x^2\\)\n\n\\\\(x^2\\\\)\n\n$$x^2+y^2=z^2$$\n\n\\[\nx^2+y^2=z^2\n\\]\n\n\\\\[\nx^2+y^2=z^2\n\\\\]\n\nend';
+  let s=EditorState.create({doc:mixed,selection:{anchor:mixed.length},extensions:[field]});
+  assert.equal(s.field(field).formulas.length,6);
+  assert.equal(count(s),6);
+  s=s.update({effects:refreshEffect.of({focused:false,recreate:true,suspended:true})}).state;
+  assert.equal(count(s),0);
+  s=s.update({effects:refreshEffect.of({focused:false,recreate:true,suspended:false})}).state;
+  assert.equal(count(s),6);assert.equal(s.doc.toString(),mixed);
+});
+test('dollar formulas remain editable and re-render when selection moves away',()=>{
+  const mixed='$x^2$\n\n$$y^2$$\n\nend';
+  let s=EditorState.create({doc:mixed,selection:{anchor:2},extensions:[field]});
+  s=refresh(s,true,false);assert.equal(count(s),1);
+  s=s.update({selection:{anchor:mixed.length}}).state;assert.equal(count(s),2);
+  s=s.update({selection:{anchor:mixed.indexOf('y')}}).state;assert.equal(count(s),1);
+  s=refresh(s,false,false);assert.equal(count(s),2);
+});
