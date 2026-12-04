@@ -1,5 +1,5 @@
 name: Publish GitHub Release
-# Publish v0.2.4: unified dollar and bracket live preview.
+# Publish v0.2.4: verified dollar and bracket live preview.
 
 on:
   workflow_dispatch:
