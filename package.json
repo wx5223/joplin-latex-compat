@@ -1,0 +1,12 @@
+{
+  "name": "joplin-plugin-latex-bracket-compatibility",
+  "version": "0.1.1",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/renderer.test.js"
+  },
+  "devDependencies": {
+    "markdown-it": "14.1.0"
+  }
+}
