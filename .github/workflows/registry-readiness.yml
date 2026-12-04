@@ -18,16 +18,27 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts
-      - name: Dependency audit (report only)
+      - name: Dependency audit
         run: |
-          npm audit --json > audit.json || true
+          npm audit --json > audit.json || { cat audit.json; exit 1; }
           cat audit.json
       - name: Check registry name
         run: |
           npm view "$(node -p "require('./package.json').name")" name version --json || true
       - run: npm test
-      - run: npm run build
+      - run: npm run dist
+      - name: Validate npm tarball
+        run: |
+          npm pack --ignore-scripts
+          tar -tzf *.tgz
+          tar -tzf *.tgz | grep -Fx 'package/publish/io.github.latexcompat.brackets.jpl'
+          tar -tzf *.tgz | grep -Fx 'package/publish/io.github.latexcompat.brackets.json'
       - uses: actions/upload-artifact@v4
+        with:
+          name: npm-registry-package
+          path: '*.tgz'
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: npm-audit
           path: audit.json
