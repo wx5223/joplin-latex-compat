@@ -4,6 +4,27 @@
 
 Render LaTeX math copied from ChatGPT and other sources directly in Joplin, without converting bracket delimiters to dollar signs.
 
+**Supports Markdown live preview, the Markdown viewer, and the rich-text editor.** Version 0.2.3 has been confirmed working by the maintainer/user on Joplin 3.7.24 for macOS, including the previously reported missing-widget issue. v0.2.4 adds dollar-delimited live preview; real-client verification is pending.
+
+## Preview
+
+![Illustration of editing LaTeX source and live math preview in Joplin](docs/images/live-preview.svg)
+
+*Behavior illustration, not a screenshot from the Joplin application. Move the cursor outside a formula to preview it; click the rendered formula to edit its LaTeX.*
+
+## Features
+
+| Syntax | Example | Support |
+| --- | --- | --- |
+| Inline LaTeX | `\(E=mc^2\)` | Viewer and live preview |
+| Display LaTeX | `\[x^2+y^2=z^2\]` | Viewer and live preview |
+| Double-backslash delimiters | `\\(x\\)` | Supported |
+| Dollar-delimited math | `$...# Joplin LaTeX Bracket Compatibility
+
+[简体中文](README.zh-CN.md) · [Download latest release](https://github.com/wx5223/joplin-latex-compat/releases/latest)
+
+Render LaTeX math copied from ChatGPT and other sources directly in Joplin, without converting bracket delimiters to dollar signs.
+
 **Supports Markdown live preview, the Markdown viewer, and the rich-text editor.** Version 0.2.3 has been confirmed working by the maintainer/user on Joplin 3.7.24 for macOS, including the previously reported missing-widget issue.
 
 ## Preview
@@ -19,7 +40,7 @@ Render LaTeX math copied from ChatGPT and other sources directly in Joplin, with
 | Inline LaTeX | `\(E=mc^2\)` | Viewer and live preview |
 | Display LaTeX | `\[x^2+y^2=z^2\]` | Viewer and live preview |
 | Double-backslash delimiters | `\\(x\\)` | Supported |
-| Dollar-delimited math | `$...$` / `$$...$$` | Existing Joplin behavior retained |
+ / `$...$` | Viewer and live preview (v0.2.4+) |
 
 - Supports single-line and multiline standalone display formulas.
 - Click a formula or move the cursor into it to edit the source; move away to render it again.
@@ -41,7 +62,11 @@ The plugin manifest requires Joplin 3.1 or newer. Desktop macOS Joplin 3.7.24 is
 ## Try it
 
 ```markdown
+Native inline: $E=mc^2$
+
 Inline: \(E=mc^2\)
+
+$a^2+b^2=c^2$
 
 \[
 \sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha
@@ -58,7 +83,7 @@ Move the cursor to an unrelated line to preview both inline and display math.
 
 If the Markdown editor loses formula previews after switching from rich text or restarting Joplin, use **Tools → LaTeX: Refresh / Diagnose preview** before switching notes. This command reports recognized formulas, generated decorations, mounted widgets, provider membership and widget creation counts, and attempts recovery. It does not report note text.
 
-Disable overlapping live-preview plugins temporarily if needed. Legacy CodeMirror 5, mobile, nested display formulas in lists or quotes, and every rich-text round-trip case are not fully tested. Native dollar-math live preview depends on Joplin or other extensions.
+Disable overlapping live-preview plugins temporarily if needed. Legacy CodeMirror 5, mobile, nested display formulas in lists or quotes, and every rich-text round-trip case are not fully tested. From v0.2.4, native dollar math is also previewed by this plugin. Standalone display blocks are supported; ambiguous dollar-sign text follows conservative delimiter rules.
 
 ## Build from source
 
