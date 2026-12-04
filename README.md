@@ -30,3 +30,7 @@ Move the cursor to an unrelated line to see both previews.
 ## v0.2.1 — lifecycle refresh fix
 
 Rebuild math decorations when the editor mounts or becomes visible after switching from rich text, with short bounded retries while Joplin restores layout. On blur, all valid bracket formulas preview; when focused, only selected formulas show their source. Added state-level regression tests. Real Joplin mode switching still requires manual verification.
+
+## v0.2.2 — preview reconciliation
+
+Explicit refresh rescans the current document. Syntax-tree updates are compared with the last rendered tree, and code exclusion requires the entire formula to be contained in the relevant node. The view checks expected mounted widgets in the viewport, requests layout measurement, and performs bounded recovery. Tools > LaTeX: Refresh / Diagnose preview displays recognized formulas, decorations, expected visible widgets and mounted widgets before refresh, without exposing note text. Real macOS Joplin startup and mode-switch regression remains to be verified.
