@@ -34,3 +34,7 @@ Rebuild math decorations when the editor mounts or becomes visible after switchi
 ## v0.2.2 — preview reconciliation
 
 Explicit refresh rescans the current document. Syntax-tree updates are compared with the last rendered tree, and code exclusion requires the entire formula to be contained in the relevant node. The view checks expected mounted widgets in the viewport, requests layout measurement, and performs bounded recovery. Tools > LaTeX: Refresh / Diagnose preview displays recognized formulas, decorations, expected visible widgets and mounted widgets before refresh, without exposing note text. Real macOS Joplin startup and mode-switch regression remains to be verified.
+
+## v0.2.3 — missing widget recovery
+
+When formulas and decorations exist but DOM widgets are absent, temporarily remove the replacements and restore them on a separate animation frame. Publish math decorations at high precedence. Diagnostics now include provider membership, widget creation count, visible range count, and suspension state. This is an experimental fix for macOS startup and editor mode switching; actual Joplin verification is still required.
