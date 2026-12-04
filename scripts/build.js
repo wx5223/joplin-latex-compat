@@ -1,3 +1,6 @@
-const fs=require('node:fs'),{execFileSync}=require('node:child_process');
-fs.mkdirSync('dist',{recursive:true});
-execFileSync('tar',['-cf','dist/latex-bracket-compatibility.jpl','-C','src','manifest.json','index.js','renderer.js']);
+'use strict';
+const fs=require('node:fs'),{execFileSync}=require('node:child_process'),esbuild=require('esbuild');
+fs.mkdirSync('dist/package',{recursive:true});
+for(const name of ['manifest.json','index.js','renderer.js'])fs.copyFileSync('src/'+name,'dist/package/'+name);
+esbuild.buildSync({entryPoints:['src/editor.js'],outfile:'dist/package/editor.js',bundle:true,platform:'browser',format:'cjs',target:'es2020',external:['@codemirror/state','@codemirror/view','@codemirror/language'],legalComments:'inline'});
+execFileSync('tar',['-cf','dist/latex-bracket-compatibility.jpl','-C','dist/package','manifest.json','index.js','renderer.js','editor.js']);
