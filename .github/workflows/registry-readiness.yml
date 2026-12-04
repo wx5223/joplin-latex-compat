@@ -1,0 +1,33 @@
+name: Official registry readiness
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/registry-readiness.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts
+      - name: Dependency audit (report only)
+        run: |
+          npm audit --json > audit.json || true
+          cat audit.json
+      - name: Check registry name
+        run: |
+          npm view "$(node -p "require('./package.json').name")" name version --json || true
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit
+          path: audit.json
