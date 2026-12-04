@@ -29,3 +29,19 @@ test('selection movement hides active formula and restores others',()=>{
   s=refresh(s,true,false);assert.equal(count(s),1);
   s=s.update({selection:{anchor:doc.length}}).state;assert.equal(count(s),2);
 });
+
+test('lifecycle refresh rescans document independently of previous formula cache',()=>{
+  let s=EditorState.create({doc,extensions:[field]});
+  s=refresh(s,false,true);
+  assert.equal(count(s),2);
+  assert.equal(s.field(field).formulas.length,2);
+  assert.equal(s.doc.toString(),doc);
+});
+test('initial empty document followed by note load',()=>{
+  let s=EditorState.create({doc:'',extensions:[field]});
+  assert.equal(count(s),0);
+  s=s.update({changes:{from:0,insert:doc}}).state;
+  assert.equal(count(s),2);
+  s=refresh(s,false,true);
+  assert.equal(count(s),2);
+});
