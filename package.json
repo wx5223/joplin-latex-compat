@@ -1,17 +1,46 @@
 {
   "name": "joplin-plugin-latex-bracket-compatibility",
-  "version": "0.2.4",
-  "private": true,
+  "version": "0.2.5",
+  "private": false,
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "dist": "npm run build && node scripts/prepare-registry.js",
+    "prepack": "npm run dist"
   },
   "devDependencies": {
-    "markdown-it": "14.1.0",
+    "markdown-it": "14.3.3",
     "esbuild": "0.25.12",
-    "katex": "0.16.27",
+    "katex": "0.19.1",
     "@codemirror/state": "^6.5.2",
     "@codemirror/view": "^6.38.0",
     "@codemirror/language": "^6.11.3"
+  },
+  "description": "Offline LaTeX math preview for Joplin Markdown and viewer, supporting bracket and dollar delimiters.",
+  "keywords": [
+    "joplin-plugin",
+    "joplin",
+    "latex",
+    "math",
+    "katex",
+    "codemirror"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wx5223/joplin-latex-compat.git"
+  },
+  "homepage": "https://github.com/wx5223/joplin-latex-compat",
+  "bugs": {
+    "url": "https://github.com/wx5223/joplin-latex-compat/issues"
+  },
+  "files": [
+    "publish/",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "docs/images/"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
