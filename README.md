@@ -26,3 +26,7 @@ Run npm install --ignore-scripts (esbuild uses its optional platform binary), np
 ```
 
 Move the cursor to an unrelated line to see both previews.
+
+## v0.2.1 — lifecycle refresh fix
+
+Rebuild math decorations when the editor mounts or becomes visible after switching from rich text, with short bounded retries while Joplin restores layout. On blur, all valid bracket formulas preview; when focused, only selected formulas show their source. Added state-level regression tests. Real Joplin mode switching still requires manual verification.
