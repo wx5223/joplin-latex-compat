@@ -202,7 +202,7 @@ module.exports={_test:{field,refreshEffect},default:()=>({plugin:wrapper=>{
     for(let it=current.decos.iter();it.value;it.next())if(it.from>=view.viewport.from&&it.to<=view.viewport.to)visibleExpected++;
     const providers=view.state.facet(EditorView.decorations);
     const published=providers.includes(current.decos);
-    const before='v0.2.4 | recognized='+current.formulas.length+' | decorations='+current.decos.size+' | viewport expected='+visibleExpected+' | mounted='+mounted+' | focused='+view.hasFocus+' | selected chars='+view.state.selection.ranges.reduce((n,r)=>n+r.to-r.from,0)+' | published='+published+' | providers='+providers.length+' | toDOM calls='+stats(view).created+' | visible ranges='+view.visibleRanges.length+' | content children='+view.contentDOM.childElementCount+' | suspended='+current.suspended;
+    const before='v0.2.5 | recognized='+current.formulas.length+' | decorations='+current.decos.size+' | viewport expected='+visibleExpected+' | mounted='+mounted+' | focused='+view.hasFocus+' | selected chars='+view.state.selection.ranges.reduce((n,r)=>n+r.to-r.from,0)+' | published='+published+' | providers='+providers.length+' | toDOM calls='+stats(view).created+' | visible ranges='+view.visibleRanges.length+' | content children='+view.contentDOM.childElementCount+' | suspended='+current.suspended;
     const life=view.plugin(lifecycle);
     if(life){life.repairBudget=2;life.hardReset();}
     else{
