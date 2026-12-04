@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "io.github.latexcompat.brackets",
   "app_min_version": "3.1",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "name": "LaTeX Bracket Compatibility",
   "description": "LaTeX bracket math in Joplin viewer and CodeMirror 6 live preview.",
   "author": "LaTeX Bracket Compatibility contributors",
