@@ -14,7 +14,7 @@ const cases=[
 ['indented code','    \\(x\\)',[]],
 ['unclosed','\\[x',[]],
 ['unmatched inline','\\(x',[]],
-['inline dollar with non-standalone display','$x$ $y$',['x']],
+['inline dollar with non-standalone display','$x$ $$y$$',['x']],
 ['html comment','<!--\n\\(x\\)\n-->\n\\(y\\)',['y']],
 ['code double ticks','\x60\x60\\(x\\)\x60\x60 \\(y\\)',['y']],
 ['display following inline','\\(x\\)\n\\[\ny\n\\]',['x','y']],
