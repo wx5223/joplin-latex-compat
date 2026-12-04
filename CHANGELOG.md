@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5 (registry preparation)
+
+- Upgrade bundled KaTeX to 0.19.1 and test-only markdown-it to 14.3.3 to address reported npm advisories.
+- Include bundled dependency license and Joplin registry metadata.
+- Add official npm package layout and SHA-256/source commit metadata.
+- Desktop client regression verification pending.
+
 ## 0.2.4
 
 - Add CodeMirror live preview for native `$...$` inline and standalone `$$...$$` display math, including multiline blocks.
