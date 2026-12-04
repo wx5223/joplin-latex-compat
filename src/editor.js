@@ -7,17 +7,21 @@ const {syntaxTree}=require('@codemirror/language');
 function inCode(state,formula){
   let blocked=false;
   syntaxTree(state).iterate({from:formula.from,to:formula.to,enter(node){
-    if(/^(?:FencedCode|CodeBlock|InlineCode|HTMLBlock|HTMLTag|Comment|LinkDestination|URL)$/.test(node.name)){blocked=true;return false;}
+    // Only exclude a formula contained inside a code/HTML/link node.
+    // LaTeX itself can contain backticks, HTML-like text and URLs.
+    if(node.from<=formula.from&&node.to>=formula.to&&/^(?:FencedCode|CodeBlock|InlineCode|HTMLBlock|HTMLTag|Comment|LinkDestination|URL)$/.test(node.name)){blocked=true;return false;}
   }});
   return blocked;
 }
 class MathWidget extends WidgetType {
   constructor(formula,html,generation){super();this.formula=formula;this.html=html;this.generation=generation;}
-  eq(other){return other.generation===this.generation&&other.html===this.html&&other.formula.edit===this.formula.edit&&other.formula.display===this.formula.display;}
+  eq(other){return other.generation===this.generation&&other.html===this.html&&other.formula.from===this.formula.from&&other.formula.to===this.formula.to&&other.formula.edit===this.formula.edit&&other.formula.display===this.formula.display;}
   toDOM(view){
     const f=this.formula,dom=view.dom.ownerDocument.createElement(f.display?'div':'span');
     dom.className='latexcompat-live '+(f.display?'latexcompat-display':'latexcompat-inline');
     dom.title='Click to edit LaTeX';
+    dom.dataset.latexcompatFrom=String(f.from);
+    dom.dataset.latexcompatTo=String(f.to);
     dom.innerHTML=this.html;
     dom.addEventListener('mousedown',event=>{
       if(event.button!==0)return;
@@ -45,23 +49,24 @@ const refreshEffect=StateEffect.define();
 const field=StateField.define({
   create(state){
     const formulas=scan(state.doc.toString()),focused=false,generation=0;
-    return {formulas,focused,generation,decos:decorate(state,formulas,focused,generation)};
+    return {formulas,focused,generation,tree:syntaxTree(state),decos:decorate(state,formulas,focused,generation)};
   },
   update(value,tr){
     const refresh=tr.effects.find(e=>e.is(refreshEffect));
-    if(!refresh&&!tr.docChanged&&!tr.selection&&syntaxTree(tr.startState)===syntaxTree(tr.state))return value;
-    const formulas=tr.docChanged?scan(tr.state.doc.toString()):value.formulas;
+    const tree=syntaxTree(tr.state);
+    if(!refresh&&!tr.docChanged&&!tr.selection&&value.tree===tree)return value;
+    const formulas=tr.docChanged||refresh?.value.recreate?scan(tr.state.doc.toString()):value.formulas;
     const focused=refresh?refresh.value.focused:value.focused;
     // Recreate widget DOM on lifecycle changes, not on ordinary cursor movement.
     const generation=value.generation+(refresh&&refresh.value.recreate?1:0);
-    return {formulas,focused,generation,decos:decorate(tr.state,formulas,focused,generation)};
+    return {formulas,focused,generation,tree,decos:decorate(tr.state,formulas,focused,generation)};
   },
   provide:f=>EditorView.decorations.from(f,v=>v.decos)
 });
 const lifecycle=ViewPlugin.fromClass(class{
   constructor(view){
     this.view=view;this.win=view.dom.ownerDocument.defaultView;this.doc=view.dom.ownerDocument;
-    this.dead=false;this.frame=null;this.recreate=false;this.visible=null;this.timers=[];
+    this.dead=false;this.frame=null;this.recreate=false;this.visible=null;this.timers=[];this.lastTree=null;this.repairBudget=2;this.lastReason='mount';
     this.onVisibility=()=>{if(this.doc.visibilityState!=='hidden')this.retry();};
     this.onWindowFocus=()=>this.retry();
     this.doc.addEventListener('visibilitychange',this.onVisibility);
@@ -97,23 +102,48 @@ const lifecycle=ViewPlugin.fromClass(class{
       const current=this.view.state.field(field,false);
       if(!current)return;
       const focused=this.view.hasFocus;
-      if(recreate||current.focused!==focused)
+      if(recreate||current.focused!==focused||current.tree!==syntaxTree(this.view.state)){
         this.view.dispatch({effects:refreshEffect.of({focused,recreate})});
+        this.view.requestMeasure();
+      }
+      this.verifyVisibleWidgets();
     });
   }
   retry(){
     if(this.dead)return;
+    this.repairBudget=2;
     for(const id of this.timers)this.win.clearTimeout(id);
     this.timers=[];
     this.schedule(true);
     // Joplin may restore layout/selection after the editor is mounted.
-    this.timers=[80,250].map(ms=>this.win.setTimeout(()=>this.schedule(true),ms));
+    this.timers=[80,250,1000].map(ms=>this.win.setTimeout(()=>this.schedule(true),ms));
+  }
+  verifyVisibleWidgets(){
+    if(this.dead||!this.view.dom.isConnected||!this.view.dom.clientHeight||!this.view.dom.clientWidth)return;
+    // Only check fully visible ranges, since CodeMirror virtualizes the document.
+    const current=this.view.state.field(field,false);
+    if(!current)return;
+    let expected=0, missing=0;
+    const mounted=new Set(Array.from(this.view.contentDOM.querySelectorAll('.latexcompat-live'),d=>d.dataset.latexcompatFrom));
+    for(let it=current.decos.iter();it.value;it.next()){
+      if(it.from<this.view.viewport.from||it.to>this.view.viewport.to)continue;
+      expected++;
+      if(!mounted.has(String(it.from)))missing++;
+    }
+    if(expected&&missing&&this.repairBudget>0){
+      this.repairBudget--;
+      this.schedule(true);
+    }
   }
   update(update){
-    if(update.focusChanged)this.schedule(false);
-    if(update.geometryChanged||update.viewportChanged)this.checkVisibility();
-    // A new state can reset the field while the same editor keeps focus.
-    if(update.state.field(field,false)?.focused!==this.view.hasFocus)this.schedule(false);
+    const changed=update.docChanged||update.viewportChanged||update.geometryChanged||update.focusChanged||update.transactions.some(tr=>tr.reconfigured);
+    if(changed){
+      if(update.docChanged||update.viewportChanged||update.focusChanged||update.transactions.some(tr=>tr.reconfigured))this.repairBudget=2;
+      this.checkVisibility();
+      this.schedule(false);
+    }
+    const state=update.state.field(field,false);
+    if(state&&(state.focused!==this.view.hasFocus||state.tree!==syntaxTree(update.state)))this.schedule(false);
   }
   destroy(){
     this.dead=true;
@@ -132,5 +162,22 @@ const theme=EditorView.baseTheme({
 module.exports={_test:{field,refreshEffect},default:()=>({plugin:wrapper=>{
   if(!wrapper.cm6)return;
   wrapper.addExtension([field,lifecycle,theme]);
+  const noteId=wrapper.joplinExtensions?.noteIdFacet;
+  if(noteId)wrapper.addExtension(EditorView.updateListener.of(update=>{
+    if(update.startState.facet(noteId)!==update.state.facet(noteId))update.view.plugin(lifecycle)?.retry();
+  }));
+  wrapper.registerCommand('latexcompat__diagnose',()=>{
+    const view=wrapper.editor, current=view.state.field(field,false);
+    if(!current)return 'LaTeX compatibility field not installed';
+    const mounted=view.contentDOM.querySelectorAll('.latexcompat-live').length;
+    let visibleExpected=0;
+    for(let it=current.decos.iter();it.value;it.next())if(it.from>=view.viewport.from&&it.to<=view.viewport.to)visibleExpected++;
+    const before='v0.2.2 | recognized='+current.formulas.length+' | decorations='+current.decos.size+' | viewport expected='+visibleExpected+' | mounted='+mounted+' | focused='+view.hasFocus+' | selected chars='+view.state.selection.ranges.reduce((n,r)=>n+r.to-r.from,0);
+    view.dispatch({effects:refreshEffect.of({focused:view.hasFocus,recreate:true})});
+    view.requestMeasure();
+    view.plugin(lifecycle)?.retry();
+    console.info('[latex-bracket-compat] '+before);
+    return before;
+  });
   console.info('[latex-bracket-compat] CodeMirror live preview active');
 }})};
