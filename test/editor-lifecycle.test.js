@@ -45,3 +45,17 @@ test('initial empty document followed by note load',()=>{
   s=refresh(s,false,true);
   assert.equal(count(s),2);
 });
+
+test('two-phase reset unpublishes then republishes all widgets without document changes',()=>{
+  let s=EditorState.create({doc,extensions:[field]});
+  const original=s.doc,selection=s.selection;
+  s=s.update({effects:refreshEffect.of({focused:false,recreate:true,suspended:true})}).state;
+  assert.equal(count(s),0);
+  assert.equal(s.field(field).suspended,true);
+  s=s.update({effects:refreshEffect.of({focused:false,recreate:true,suspended:false})}).state;
+  assert.equal(count(s),2);
+  assert.equal(s.field(field).suspended,false);
+  assert.equal(s.doc,original);assert.ok(s.selection.eq(selection));
+  const {EditorView}=require('@codemirror/view');
+  assert.ok(s.facet(EditorView.decorations).includes(s.field(field).decos));
+});
