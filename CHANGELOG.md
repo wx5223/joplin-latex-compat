@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+- Add CodeMirror live preview for native `$... inline and standalone `$...$` display math, including multiline blocks.
+- Preserve the existing bracket-math renderer and two-phase widget recovery.
+- Add regression tests for mixed delimiters, escaped dollars, common price text, code and source ranges.
+- Real Joplin client verification pending.
+
 ## 0.2.3
 
 - Recover missing CodeMirror math widgets by removing and republishing decorations in separate animation frames.
