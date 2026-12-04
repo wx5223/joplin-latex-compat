@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img" aria-labelledby="title desc">
+<title id="title">Joplin LaTeX live preview: source and rendered formula</title>
+<desc id="desc">Illustration of the Markdown editor. When the cursor is inside a formula, its LaTeX source is shown. When the cursor leaves, the math is typeset.</desc>
+<rect width="1040" height="390" rx="18" fill="#eef2f7"/>
+<g font-family="system-ui, sans-serif" fill="#1e293b">
+<text x="28" y="40" font-size="24" font-weight="700">LaTeX live preview in Joplin</text>
+<text x="28" y="65" font-size="13" fill="#64748b">Markdown editor · CodeMirror 6 · behavior illustration</text>
+</g>
+<g>
+<rect x="28" y="87" width="478" height="262" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="534" y="87" width="478" height="262" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<path d="M38 87H496Q506 87 506 97V132H28V97Q28 87 38 87Z" fill="#243247"/>
+<path d="M544 87H1002Q1012 87 1012 97V132H534V97Q534 87 544 87Z" fill="#243247"/>
+<g font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#fff">
+<text x="48" y="115">01  Edit LaTeX</text><text x="554" y="115">02  Live preview</text>
+</g>
+<g font-family="system-ui, sans-serif" font-size="15" fill="#334155">
+<text x="48" y="159" font-size="16" font-weight="650">Trigonometric identity</text>
+<text x="554" y="159" font-size="16" font-weight="650">Trigonometric identity</text>
+<text x="48" y="189">Inline: \(E=mc^2\)</text>
+<text x="554" y="189">Inline: <tspan font-family="Georgia, serif" font-style="italic">E = mc</tspan><tspan baseline-shift="super" font-size="10">2</tspan></text>
+</g>
+<rect x="44" y="203" width="446" height="99" rx="5" fill="#eff6ff"/>
+<g font-family="monospace" font-size="13.5" fill="#1e40af">
+<text x="52" y="225">\[</text>
+<text x="52" y="251">\sin\left(\frac{\pi}{2}+\alpha\right)</text>
+<text x="52" y="272">=\cos\alpha</text>
+<text x="52" y="291">\]</text>
+</g>
+<path d="M145 258V275" stroke="#2563eb" stroke-width="2"/>
+<g font-family="Georgia, 'Times New Roman', serif" fill="#172033">
+<text x="615" y="257" font-size="25">sin</text>
+<text x="655" y="263" font-size="45">(</text>
+<text x="688" y="235" text-anchor="middle" font-size="23" font-style="italic">π</text>
+<path d="M677 244H700" stroke="#172033" stroke-width="1.3"/>
+<text x="688" y="264" text-anchor="middle" font-size="22">2</text>
+<text x="712" y="257" font-size="25">+</text>
+<text x="737" y="257" font-size="25" font-style="italic">α</text>
+<text x="757" y="263" font-size="45">)</text>
+<text x="788" y="257" font-size="25">= cos</text>
+<text x="858" y="257" font-size="25" font-style="italic">α</text>
+</g>
+<g font-family="system-ui, sans-serif" font-size="12" fill="#64748b">
+<text x="48" y="327">Cursor inside formula → show source</text>
+<text x="554" y="327">Cursor outside formula → render math</text>
+</g>
+<path d="M554 296V313" stroke="#2563eb" stroke-width="2"/>
+</g>
+<text x="520" y="373" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Source remains unchanged · Click a rendered formula to edit</text>
+</svg>
