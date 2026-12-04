@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-latex-bracket-compatibility",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
@@ -9,6 +9,9 @@
   "devDependencies": {
     "markdown-it": "14.1.0",
     "esbuild": "0.25.12",
-    "katex": "0.16.27"
+    "katex": "0.16.27",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.0",
+    "@codemirror/language": "^6.11.3"
   }
 }
