@@ -1,40 +1,75 @@
 # Joplin LaTeX Bracket Compatibility
 
-Render LaTeX delimiters in Joplin without rewriting note Markdown.
+[简体中文](README.zh-CN.md) · [Download latest release](https://github.com/wx5223/joplin-latex-compat/releases/latest)
 
-## v0.2.0 — experimental CodeMirror 6 live preview
+Render LaTeX math copied from ChatGPT and other sources directly in Joplin, without converting bracket delimiters to dollar signs.
 
-- Viewer and rich-text editor: native Joplin KaTeX renderer (enable Markdown math).
-- Markdown source editor: inline \(\) and standalone display \[\] formulas are rendered with bundled KaTeX using Chromium's native MathML. One or two delimiter backslashes are recognized. Cursor/selection inside a formula shows the original source; click the preview to edit.
-- Existing dollar-delimited formulas are untouched by this extension. Disable other overlapping live-preview extensions while testing.
-- Fenced code, indented code and inline code are excluded. Nested display formulas in lists/quotes, mobile, legacy CodeMirror 5 and full client integration are not yet verified.
+**Supports Markdown live preview, the Markdown viewer, and the rich-text editor.** Version 0.2.3 has been confirmed working by the maintainer/user on Joplin 3.7.24 for macOS, including the previously reported missing-widget issue.
 
-## Install
-Download the JPL from a successful [Actions build](https://github.com/wx5223/joplin-latex-compat/actions). In Joplin Settings > Plugins, install from file, then fully quit and restart. Requires Joplin 3.1+; target desktop 3.7.24.
+## Preview
 
-## Build and test
-Run npm install --ignore-scripts (esbuild uses its optional platform binary), npm test, npm run build. The JPL is dist/latex-bracket-compatibility.jpl.
+![Illustration of editing LaTeX source and live math preview in Joplin](docs/images/live-preview.svg)
 
-## Test note
+*Behavior illustration, not a screenshot from the Joplin application. Move the cursor outside a formula to preview it; click the rendered formula to edit its LaTeX.*
+
+## Features
+
+| Syntax | Example | Support |
+| --- | --- | --- |
+| Inline LaTeX | `\(E=mc^2\)` | Viewer and live preview |
+| Display LaTeX | `\[x^2+y^2=z^2\]` | Viewer and live preview |
+| Double-backslash delimiters | `\\(x\\)` | Supported |
+| Dollar-delimited math | `$...$` / `$$...$$` | Existing Joplin behavior retained |
+
+- Supports single-line and multiline standalone display formulas.
+- Click a formula or move the cursor into it to edit the source; move away to render it again.
+- Works offline: the viewer reuses Joplin's native KaTeX, while the CodeMirror 6 editor uses bundled KaTeX and MathML.
+- Skips fenced and inline code; the live-preview extension does not rewrite note content.
+- Recovers missing editor widgets using a two-stage decoration reset in v0.2.3.
+- Includes a manual refresh and diagnostic command.
+
+## Installation
+
+1. Download `latex-bracket-compatibility.jpl` from [GitHub Releases](https://github.com/wx5223/joplin-latex-compat/releases).
+2. In Joplin, open **Settings → Plugins → Install from file** and select the JPL.
+3. Fully quit and restart Joplin.
+4. Enable the native math expression (KaTeX) option in Markdown settings for the viewer and rich-text rendering.
+5. Use the CodeMirror 6 Markdown editor for live preview.
+
+The plugin manifest requires Joplin 3.1 or newer. Desktop macOS Joplin 3.7.24 is the reported working environment; other versions and platforms are not fully verified.
+
+## Try it
 
 ```markdown
-行内：\(E=mc^2\)
+Inline: \(E=mc^2\)
 
 \[
 \sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha
 \]
+
+The Pythagorean theorem:
+
+\[a^2+b^2=c^2\]
 ```
 
-Move the cursor to an unrelated line to see both previews.
+Move the cursor to an unrelated line to preview both inline and display math.
 
-## v0.2.1 — lifecycle refresh fix
+## Troubleshooting
 
-Rebuild math decorations when the editor mounts or becomes visible after switching from rich text, with short bounded retries while Joplin restores layout. On blur, all valid bracket formulas preview; when focused, only selected formulas show their source. Added state-level regression tests. Real Joplin mode switching still requires manual verification.
+If the Markdown editor loses formula previews after switching from rich text or restarting Joplin, use **Tools → LaTeX: Refresh / Diagnose preview** before switching notes. This command reports recognized formulas, generated decorations, mounted widgets, provider membership and widget creation counts, and attempts recovery. It does not report note text.
 
-## v0.2.2 — preview reconciliation
+Disable overlapping live-preview plugins temporarily if needed. Legacy CodeMirror 5, mobile, nested display formulas in lists or quotes, and every rich-text round-trip case are not fully tested. Native dollar-math live preview depends on Joplin or other extensions.
 
-Explicit refresh rescans the current document. Syntax-tree updates are compared with the last rendered tree, and code exclusion requires the entire formula to be contained in the relevant node. The view checks expected mounted widgets in the viewport, requests layout measurement, and performs bounded recovery. Tools > LaTeX: Refresh / Diagnose preview displays recognized formulas, decorations, expected visible widgets and mounted widgets before refresh, without exposing note text. Real macOS Joplin startup and mode-switch regression remains to be verified.
+## Build from source
 
-## v0.2.3 — missing widget recovery
+```bash
+npm install --ignore-scripts
+npm test
+npm run build
+```
 
-When formulas and decorations exist but DOM widgets are absent, temporarily remove the replacements and restore them on a separate animation frame. Publish math decorations at high precedence. Diagnostics now include provider membership, widget creation count, visible range count, and suspension state. This is an experimental fix for macOS startup and editor mode switching; actual Joplin verification is still required.
+The installation package is `dist/latex-bracket-compatibility.jpl`. GitHub Actions runs tests and builds the package.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/wx5223/joplin-latex-compat/releases).
