@@ -16,14 +16,18 @@
     "@codemirror/view": "^6.38.0",
     "@codemirror/language": "^6.11.3"
   },
-  "description": "Offline LaTeX math preview for Joplin Markdown and viewer, supporting bracket and dollar delimiters.",
+  "description": "Paste LaTeX from ChatGPT into Joplin: six math delimiters, in-editor live preview, click-to-edit and offline rendering without rewriting Markdown.",
   "keywords": [
     "joplin-plugin",
     "joplin",
     "latex",
     "math",
     "katex",
-    "codemirror"
+    "codemirror",
+    "chatgpt",
+    "mathml",
+    "live-preview",
+    "markdown"
   ],
   "repository": {
     "type": "git",
@@ -38,7 +42,8 @@
     "README.md",
     "README.zh-CN.md",
     "CHANGELOG.md",
-    "docs/images/"
+    "docs/images/",
+    "docs/PUBLISHING.md"
   ],
   "publishConfig": {
     "access": "public"
