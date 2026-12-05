@@ -1,5 +1,5 @@
 name: Publish GitHub Release
-# Publish v0.2.4: verified dollar and bracket live preview.
+# Publish v0.2.5: dependency security and npm registry-ready package.
 
 on:
   workflow_dispatch:
@@ -27,8 +27,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts
+      - run: npm audit
       - run: npm test
-      - run: npm run build
+      - run: npm run dist
+      - run: npm pack --ignore-scripts
       - name: Validate package and release metadata
         id: version
         shell: bash
@@ -52,7 +54,7 @@ jobs:
             gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
             exit 0
           fi
-          gh release create "$TAG" dist/latex-bracket-compatibility.jpl \
+          gh release create "$TAG" dist/latex-bracket-compatibility.jpl joplin-plugin-latex-bracket-compatibility-*.tgz \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "LaTeX Bracket Compatibility $TAG" \
