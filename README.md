@@ -1,79 +1,95 @@
 # Joplin LaTeX Bracket Compatibility
 
-[简体中文](README.zh-CN.md) · [Download latest release](https://github.com/wx5223/joplin-latex-compat/releases/latest)
+**Paste math. See math. Keep your Markdown.**
 
-Render LaTeX math copied from ChatGPT and other sources directly in Joplin, without converting bracket delimiters to dollar signs.
+[简体中文](README.zh-CN.md) · [Download](https://github.com/wx5223/joplin-latex-compat/releases/latest) · [Report an issue](https://github.com/wx5223/joplin-latex-compat/issues)
 
-**Supports Markdown live preview, the Markdown viewer, and the rich-text editor.** Version 0.2.3 has been confirmed working by the maintainer/user on Joplin 3.7.24 for macOS, including the previously reported missing-widget issue. v0.2.4 adds dollar-delimited live preview; real-client verification is pending.
+Turn Joplin's Markdown editor into a comfortable workspace for mathematics. Copy formulas from ChatGPT, other AI assistants, textbooks or your own LaTeX notes without manually changing bracket delimiters into dollar signs.
 
-## Preview
+![Illustration: click a formula to edit its LaTeX, then move the cursor away to see the typeset result](https://raw.githubusercontent.com/wx5223/joplin-latex-compat/main/docs/images/live-preview.svg)
 
-![Illustration of editing LaTeX source and live math preview in Joplin](docs/images/live-preview.svg)
+*Behavior illustration, not an application screenshot.*
 
-*Behavior illustration, not a screenshot from the Joplin application. Move the cursor outside a formula to preview it; click the rendered formula to edit its LaTeX.*
+## Why use this plugin?
 
-## Features
+| Benefit | What it means for your workflow |
+| --- | --- |
+| **Paste directly from AI** | Accept both LaTeX bracket styles and native dollar delimiters. No search-and-replace step. |
+| **Math where you write** | Preview formulas inside the CodeMirror 6 Markdown editor, not just in the separate viewer. |
+| **Click to edit** | Click a rendered formula or move your cursor into it to reveal the source; move away to render it again. |
+| **Keep your original Markdown** | Live preview uses editor decorations rather than rewriting note text. |
+| **Local and offline** | No API key, external math-rendering service, or note upload. The editor uses bundled KaTeX and MathML; the viewer reuses Joplin's KaTeX. |
+| **Reliable recovery** | A two-stage widget reset helps restore previews after editor switches; a manual refresh/diagnostic command is included. |
 
-| Syntax | Example | Support |
+Ideal for students, teachers, researchers, engineers and anyone saving formula-heavy explanations in Joplin.
+
+## Supported syntax
+
+All six delimiter variants below are supported by the Markdown live-preview extension. Native dollar math in the viewer remains handled by Joplin.
+
+| Format | Example | Live preview |
 | --- | --- | --- |
-| Inline LaTeX | `\(E=mc^2\)` | Viewer and live preview |
-| Display LaTeX | `\[x^2+y^2=z^2\]` | Viewer and live preview |
-| Double-backslash delimiters | `\\(x\\)` | Supported |
-| Dollar-delimited math | `$...$` / `$$...$$` | Viewer and live preview (v0.2.4+) |
+| Inline dollar | `$E=mc^2$` | Yes |
+| Display dollar | `$$x^2+y^2=z^2$$` | Yes |
+| Inline bracket | `\(E=mc^2\)` | Yes |
+| Display bracket | `\[x^2+y^2=z^2\]` | Yes |
+| Double-backslash inline | `\\(E=mc^2\\)` | Yes |
+| Double-backslash display | `\\[x^2+y^2=z^2\\]` | Yes |
 
-- Supports single-line and multiline standalone display formulas.
-- Click a formula or move the cursor into it to edit the source; move away to render it again.
-- Works offline: the viewer reuses Joplin's native KaTeX, while the CodeMirror 6 editor uses bundled KaTeX and MathML.
-- Skips fenced and inline code; the live-preview extension does not rewrite note content.
-- Recovers missing editor widgets using a two-stage decoration reset in v0.2.3.
-- Includes a manual refresh and diagnostic command.
+Standalone display math may span multiple lines. Fenced code and inline code are excluded. Dollar-sign detection uses conservative delimiter rules to avoid common price-text false positives.
 
-## Installation
+## Install
+
+Once the package is listed in the [Joplin plugin directory](https://joplinapp.org/plugins/), search for **LaTeX Bracket Compatibility** in Joplin Settings → Plugins.
+
+Manual installation is available now:
 
 1. Download `latex-bracket-compatibility.jpl` from [GitHub Releases](https://github.com/wx5223/joplin-latex-compat/releases).
-2. In Joplin, open **Settings → Plugins → Install from file** and select the JPL.
-3. Fully quit and restart Joplin.
-4. Enable the native math expression (KaTeX) option in Markdown settings for the viewer and rich-text rendering.
-5. Use the CodeMirror 6 Markdown editor for live preview.
+2. Open Joplin Settings → Plugins → Install from file.
+3. Select the JPL, then fully quit and restart Joplin.
+4. Use the CodeMirror 6 Markdown editor. Enable Joplin's native math (KaTeX) setting for the viewer and rich-text editor.
 
-The plugin manifest requires Joplin 3.1 or newer. Desktop macOS Joplin 3.7.24 is the reported working environment; other versions and platforms are not fully verified.
+## Try it in 30 seconds
 
-## Try it
+Copy the Markdown below into a note, then move your cursor outside the formulas.
 
 ```markdown
-Native inline: $E=mc^2$
+Einstein: $E=mc^2$
 
-Inline: \(E=mc^2\)
+Inline LaTeX: \(\sin^2\theta+\cos^2\theta=1\)
 
-$$a^2+b^2=c^2$$
+$$
+\frac{a}{b}+\frac{c}{d}
+$$
 
 \[
 \sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha
 \]
 
-The Pythagorean theorem:
+\\(x^2\\)
 
-\[a^2+b^2=c^2\]
+\\[x^2+y^2=z^2\\]
 ```
 
-Move the cursor to an unrelated line to preview both inline and display math.
+## Compatibility & troubleshooting
 
-## Troubleshooting
+- Targets desktop Joplin with CodeMirror 6; manifest minimum 3.1. The reported working environment is Joplin 3.7.24 on macOS. Other desktop versions/platforms and the updated KaTeX in v0.2.5 are not yet fully verified.
+- Markdown viewer and rich-text rendering require Joplin's native KaTeX option. The no-rewrite guarantee applies to Markdown live preview, not Joplin's rich-text round trips.
+- Mobile, CodeMirror 5 and nested standalone display blocks in lists/quotes are not fully tested.
+- If previews disappear after startup or switching editor modes, try Tools → **LaTeX: Refresh / Diagnose preview**. The diagnostic reports counts and editor state, not note contents.
+- Disable overlapping live-rendering plugins during troubleshooting.
 
-If the Markdown editor loses formula previews after switching from rich text or restarting Joplin, use **Tools → LaTeX: Refresh / Diagnose preview** before switching notes. This command reports recognized formulas, generated decorations, mounted widgets, provider membership and widget creation counts, and attempts recovery. It does not report note text.
-
-Disable overlapping live-preview plugins temporarily if needed. Legacy CodeMirror 5, mobile, nested display formulas in lists or quotes, and every rich-text round-trip case are not fully tested. From v0.2.4, native dollar math is also previewed by this plugin. Standalone display blocks are supported; ambiguous dollar-sign text follows conservative delimiter rules.
-
-## Build from source
+## Build, verify & publish
 
 ```bash
 npm install --ignore-scripts
+npm audit
 npm test
-npm run build
+npm run dist
 ```
 
-The installation package is `dist/latex-bracket-compatibility.jpl`. GitHub Actions runs tests and builds the package.
+The JPL is generated at `dist/latex-bracket-compatibility.jpl`. The registry-ready JPL and manifest are generated in `publish/` with SHA-256 and source commit metadata. See [publishing guide](docs/PUBLISHING.md).
 
-## Changelog
+GitHub Actions runs the automated tests and packaging checks. v0.2.5 upgrades KaTeX and the test-only markdown-it dependency to address previously reported npm advisories.
 
-See [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/wx5223/joplin-latex-compat/releases).
+[Changelog](CHANGELOG.md) · [Source](https://github.com/wx5223/joplin-latex-compat) · [Releases](https://github.com/wx5223/joplin-latex-compat/releases)
