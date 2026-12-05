@@ -4,14 +4,18 @@
   "app_min_version": "3.1",
   "version": "0.2.5",
   "name": "LaTeX Bracket Compatibility",
-  "description": "LaTeX bracket and dollar math in Joplin viewer and CodeMirror 6 live preview.",
+  "description": "Paste LaTeX from ChatGPT and other sources. Preview six bracket and dollar math formats directly in the Markdown editor; click to edit, render offline, keep note source unchanged.",
   "author": "LaTeX Bracket Compatibility contributors",
   "keywords": [
     "latex",
     "katex",
     "math",
     "live preview",
-    "chatgpt"
+    "chatgpt",
+    "markdown",
+    "mathml",
+    "formula",
+    "codemirror"
   ],
   "platforms": [
     "desktop"
